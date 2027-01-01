@@ -12,9 +12,9 @@
 {#- summary = marketplace teaser (<=200 chars, required by unitysvc#1838):
     first paragraph of the param description. description keeps the remaining
     paragraphs; a single-paragraph description is left unchanged. -#}
-{%- set _paras = (description or (display_name ~ ', served through the UnitySVC gateway.')).split('\n\n') %}
+{%- set _paras = (description or (display_name ~ ', served through the UnitySVC gateway.')).split('\n\n', 1) %}
 {%- set _summary = (_paras[0] | trim)[:200] %}
-{%- set _description = (_paras[1:] | join('\n\n')) if _paras | length > 1 else _paras[0] %}
+{%- set _description = _paras[1] if _paras | length > 1 else _paras[0] %}
   "summary": {{ _summary | tojson }},
   "description": {{ _description | tojson }},
   "service_type": "{{ service_type | default('llm') }}",
@@ -51,8 +51,7 @@
     OpenAI-compatible upstream, exposed in both dialects via the llm_translator
     below (callers may send OpenAI or Anthropic; responses come back in kind).
     Merge them into the per-model details rather than repeating in every param. -#}
-{%- set _details = details.copy() %}
-{%- set _ = _details.update({"input_formats": ["openai", "anthropic"], "output_formats": ["openai_response", "anthropic_response"]}) %}
+{%- set _details = details | merge({"input_formats": ["openai", "anthropic"], "output_formats": ["openai_response", "anthropic_response"]}) %}
   "details": {{ _details | tojson }},
 {%- if payout_price %}
   "payout_price": {{ payout_price | tojson }},
