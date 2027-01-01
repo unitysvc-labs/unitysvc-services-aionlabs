@@ -1,0 +1,91 @@
+{
+  "properties": {
+    "api_base_url": {
+      "default": "https://api.aionlabs.ai",
+      "type": "string"
+    },
+    "capabilities": {
+      "default": [
+        "chat"
+      ],
+      "type": "array"
+    },
+    "description": {
+      "default": "",
+      "type": "string"
+    },
+    "details": {
+      "default": {
+        "model_name": "aion-labs/aion-2.0"
+      },
+      "properties": {
+        "model_name": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "model_name"
+      ],
+      "type": "object"
+    },
+    "display_name": {
+      "default": "Aion 2.0",
+      "type": "string"
+    },
+    "env_api_key_name": {
+      "default": "AIONLABS_API_KEY",
+      "format": "secret",
+      "pattern": "^[A-Z_][A-Z0-9_]*$",
+      "type": "string"
+    },
+    "list_price": {
+      "default": {
+        "description": "$0.9200/$1.8400 / 1M input/output tokens",
+        "input": "0.9200",
+        "output": "1.8400",
+        "type": "one_million_tokens"
+      },
+      "type": "object"
+    },
+    "offering_name": {
+      "default": "aion-2.0",
+      "type": "string"
+    },
+    "payout_price": {
+      "default": null,
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "provider_display_name": {
+      "default": "AionLabs",
+      "type": "string"
+    },
+    "provider_name": {
+      "default": "aionlabs",
+      "type": "string"
+    },
+    "service_name": {
+      "default": "aionlabs/aion-2.0",
+      "type": "string"
+    },
+    "service_type": {
+      "default": "llm",
+      "enum": [
+        "llm"
+      ],
+      "type": "string"
+    },
+    "status": {
+      "default": "ready",
+      "enum": [
+        "draft",
+        "ready",
+        "deprecated"
+      ],
+      "type": "string"
+    }
+  },
+  "type": "object"
+}

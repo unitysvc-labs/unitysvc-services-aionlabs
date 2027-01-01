@@ -56,10 +56,13 @@
     "$0.92 / $1.84" it would split at the first slash and reject the tail for
     carrying a currency symbol, collapsing onto one unstyled line. #}
 {%- set _byok_note = ' | Free on the byok channel - your own key pays ' ~ provider_display_name ~ ' directly. The managed channel bills UnitySVC at the listed rate.' %}
-{%- if list_price.input and list_price.output %}
+{#- Both start empty: a price with neither shape leaves them that way. #}
+{%- set _cell = '' %}
+{%- set _managed = '' %}
+{%- if list_price.input | default(none) and list_price.output | default(none) %}
 {%- set _cell = 'Free - $' ~ list_price.input ~ '/$' ~ list_price.output ~ ' / 1M input/output tokens' ~ _byok_note %}
 {%- set _managed = '$' ~ list_price.input ~ '/$' ~ list_price.output ~ ' / 1M input/output tokens' %}
-{%- elif list_price.price %}
+{%- elif list_price.price | default(none) %}
 {%- set _cell = 'Free - $' ~ list_price.price ~ ' / 1M tokens' ~ _byok_note %}
 {%- set _managed = '$' ~ list_price.price ~ ' per 1M tokens' %}
 {%- endif %}
@@ -75,7 +78,7 @@
         "price": "0",
         "type": "constant"
       },
-      "managed": {{ dict(list_price, description=_managed) | tojson if _managed else list_price | tojson }}
+      "managed": {{ (list_price | merge({"description": _managed}) if _managed else list_price) | tojson }}
     }
   },
   "user_access_interfaces": {
